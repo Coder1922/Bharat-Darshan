@@ -1,0 +1,9 @@
+/* gentle motion while the page is at rest */
+.card,.txt,.day,.line li{position:relative;overflow:hidden}
+.card::after,.txt::after,.day::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,#fff8 50%,transparent 60%) no-repeat -150% 0/250% 100%;animation:sheen 9s ease-in-out infinite}
+.card:nth-child(2)::after,.day:nth-child(2n)::after{animation-delay:3s}
+@keyframes sheen{0%,65%{background-position:150% 0}100%{background-position:-150% 0}}
+h2::after{content:"";display:block;width:60px;height:3px;border-radius:3px;background:var(--ink);animation:grow 4s ease-in-out infinite alternate}@keyframes grow{to{width:130px}}
+.card h3,.txt h3{animation:sway 6s ease-in-out infinite}@keyframes sway{50%{translate:4px 0}}
+.line li::before{animation:ping 2.8s ease-out infinite}@keyframes ping{from{box-shadow:0 0 0 0 var(--ink)}to{box-shadow:0 0 0 12px transparent}}
+@media(prefers-reduced-motion:reduce){*::after,*::before,h3{animation:none!important}}

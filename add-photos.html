@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Add photos</title><link rel="stylesheet" href="assets/site.css"></head>
+<body style="--ink:#9c432c;--a:#fbd9d0;--b:#ffe3c2"><main><h2>Add your photos</h2><p>Choose a photo next to each name (you can do a few at a time), then press Download. Move the downloaded <b>images.js</b> into the <b>assets</b> folder, replacing the old one, and reopen the site.</p><div id="list" class="grid"></div><p><button id="save" class="pill glass">Download images.js</button></p></main>
+<script src="assets/images.js"></script><script>
+const IMG=window.TOUR_IMAGES;
+for(const key of Object.keys(IMG)){
+  const d=document.createElement('label'); d.className='card glass'; d.innerHTML=`<b>${key}</b><img alt="${key}"><input type="file" accept="image/*">`;
+  const view=d.querySelector('img'); view.src=IMG[key];
+  d.querySelector('input').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const im=new Image();
+    im.onload=()=>{ const s=Math.min(1,1400/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*s); c.height=Math.round(im.height*s);
+      const x=c.getContext('2d'); x.beginPath(); x.roundRect(0,0,c.width,c.height,c.width*.05); x.clip(); x.drawImage(im,0,0,c.width,c.height);
+      view.src=IMG[key]=c.toDataURL('image/webp',.86); URL.revokeObjectURL(im.src); };
+    im.onerror=()=>alert('This file could not be read. Use a JPG, PNG or WebP photo.');
+    im.src=URL.createObjectURL(f); };
+  list.append(d);
+}
+save.onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['window.TOUR_IMAGES='+JSON.stringify(IMG)+';'],{type:'text/javascript'})); a.download='images.js'; a.click(); };
+</script></body></html>

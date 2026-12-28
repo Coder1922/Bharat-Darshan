@@ -1,0 +1,8 @@
+.bar{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:end;padding:22px;border-radius:24px;margin:20px 0}
+main input,main select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid #0003;background:#fff;color:#333;max-width:100%}
+.day{padding:20px;border-radius:24px;margin:20px 0;animation:in .6s both}@keyframes in{from{opacity:0;translate:0 30px}}
+.head,.stop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.head h3{margin-right:auto}
+.stop{background:#fffc;border-radius:14px;padding:8px 10px;margin:8px 0;cursor:grab;transition:scale .2s}.stop:hover{scale:1.01}.stop .name{flex:1;min-width:160px}
+.day.over{outline:3px dashed var(--ink)}button.s{border:0;border-radius:8px;padding:7px 11px;background:var(--ink);color:#fff;cursor:pointer}
+.warn{width:100%;color:#a32d12;font-size:14px}
+@media print{header,footer,#setup,#tools,.s,select,#bar,#veil,body::before,body::after{display:none!important}.day{break-inside:avoid;animation:none}}
